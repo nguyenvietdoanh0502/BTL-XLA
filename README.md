@@ -12,7 +12,7 @@ Hệ thống gồm 3 phần chính:
 | `backend/` | FastAPI, OpenCV | API nhận ảnh/webcam, chạy inference, trả kết quả |
 | `frontend/` | React + Vite | Giao diện web upload ảnh & xem camera stream |
 
-### Pipeline phát hiện 3 giai đoạn (Phương án C)
+### Pipeline phát hiện 3 giai đoạn 
 
 1. **YOLOv8** — Phát hiện người & điện thoại trong khung hình
 2. **MediaPipe Hands** — Phát hiện bàn tay, khớp bàn tay
@@ -233,15 +233,6 @@ Script này sẽ tự động:
 - Lọc ảnh lỗi / label rỗng khỏi dataset
 - Chạy `train_enhanced.py` với các tham số nâng cao
 
-**Các tham số train nâng cao:**
-- Model: `yolov8s.pt` (11.2M params)
-- Epochs: 200 (early stop patience: 30)
-- Image size: 640
-- Batch: 8
-- Mixed precision (FP16) để tiết kiệm VRAM
-- Data augmentation mạnh: mosaic, mixup, rotation, shear, perspective, HSV
-- Optimizer: AdamW + Cosine LR scheduler
-- Label smoothing
 
 ### Công cụ hỗ trợ
 
