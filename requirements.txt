@@ -1,0 +1,30 @@
+# ============================================================
+# Requirements for XLA-TGMT — Driver Phone-Use Detection
+# ============================================================
+# Cài đặt: pip install -r requirements.txt
+#
+# Dùng Python 3.10 – 3.13 (khuyến nghị 3.13)
+# ============================================================
+
+# ===== Backend (FastAPI server) =====
+fastapi==0.115.6               # Web framework cho REST API
+uvicorn[standard]==0.32.1       # ASGI server
+python-multipart==0.0.19        # Xử lý upload file (FastAPI yêu cầu)
+
+# ===== Computer Vision =====
+opencv-python==4.10.0.84        # Xử lý ảnh, video, drawing
+numpy==2.1.3                    # Tính toán ma trận
+
+# ===== YOLO Detection =====
+ultralytics==8.3.40             # YOLOv8 inference & training
+
+# ===== Hand Detection (Pipeline 3 giai đoạn) =====
+mediapipe>=0.10.7,<1.0          # MediaPipe Hands — phát hiện bàn tay
+
+# ===== Training (bổ sung) =====
+# torch & torchvision: cài theo hướng dẫn trên pytorch.org
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#   (hoặc cpu: pip install torch torchvision)
+
+# ===== Auto-label (tùy chọn) =====
+# yt-dlp          # Tải video từ YouTube: pip install yt-dlp
